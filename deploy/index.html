@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0a7d4f" />
+<title>Pinjaman Khas Penjawat Awam Malaysia</title>
+<meta name="description" content="Pinjaman khas untuk penjawat awam Malaysia. Permohonan mudah, kelulusan pantas, semakan kelayakan percuma. Proses 100% online." />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Pinjaman Khas Penjawat Awam Malaysia" />
+<meta property="og:description" content="Permohonan Mudah, Kelulusan Pantas, Semakan Percuma" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🏦</text></svg>" />
+
+<style>
+  :root {
+    --green: #0a7d4f;
+    --green-dark: #066a42;
+    --green-light: #e8f6ef;
+    --blue: #1565c0;
+    --blue-dark: #0d47a1;
+    --blue-light: #e7f0fb;
+    --ink: #16242c;
+    --muted: #5d6b73;
+    --line: #e3e8eb;
+    --bg: #f4f7f9;
+    --white: #ffffff;
+    --danger: #d32f2f;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(16, 42, 30, .08);
+    --shadow-lg: 0 12px 40px rgba(16, 42, 30, .14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  .wrap { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 18px; }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(150deg, var(--green) 0%, var(--green-dark) 45%, var(--blue) 130%);
+    color: #fff;
+    padding: 34px 0 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0; right: 0; height: 40px;
+    background: var(--bg);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 1.05rem; letter-spacing: .2px;
+  }
+  .brand .logo {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255,255,255,.16);
+    display: grid; place-items: center; font-size: 1.2rem;
+    backdrop-filter: blur(4px);
+  }
+  .hero h1 {
+    font-size: 1.9rem; line-height: 1.2; font-weight: 800;
+    margin-top: 26px; letter-spacing: -.5px;
+  }
+  .hero .subtitle {
+    margin-top: 12px; font-size: 1.02rem; font-weight: 500;
+    color: rgba(255,255,255,.92);
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+  }
+  .hero-badges span {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: 6px 12px; border-radius: 30px;
+    font-size: .8rem; font-weight: 600;
+    backdrop-filter: blur(4px);
+  }
+  .cta-hero {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px;
+    background: #fff; color: var(--green-dark);
+    font-weight: 700; font-size: 1rem;
+    padding: 14px 28px; border-radius: 40px;
+    text-decoration: none;
+    box-shadow: 0 8px 22px rgba(0,0,0,.18);
+    transition: transform .15s ease;
+  }
+  .cta-hero:active { transform: scale(.97); }
+
+  /* ===== BENEFITS ===== */
+  .benefits {
+    position: relative; z-index: 2;
+    margin-top: -22px;
+  }
+  .benefits-card {
+    background: #fff; border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 20px;
+  }
+  .benefits-card h2 {
+    font-size: 1.1rem; font-weight: 700; margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .benefit-list { display: grid; gap: 10px; }
+  .benefit-list li {
+    list-style: none; display: flex; align-items: center; gap: 12px;
+    font-size: .96rem; font-weight: 500;
+    padding: 10px 12px; border-radius: 12px;
+    background: var(--green-light);
+  }
+  .benefit-list .tick {
+    flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--green); color: #fff;
+    display: grid; place-items: center; font-size: .8rem; font-weight: 700;
+  }
+
+  /* ===== TRUST BADGES ===== */
+  .trust {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; margin: 22px 0 6px;
+  }
+  .trust-badge {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 14px; padding: 14px 8px; text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .trust-badge .ico { font-size: 1.5rem; }
+  .trust-badge .t { font-weight: 700; font-size: .82rem; margin-top: 6px; color: var(--ink); }
+  .trust-badge .s { font-size: .7rem; color: var(--muted); }
+
+  /* ===== FORM SHELL ===== */
+  .form-section { padding: 28px 0 80px; }
+  .form-section > .wrap > h2.section-title {
+    font-size: 1.35rem; font-weight: 800; text-align: center;
+    margin-bottom: 4px;
+  }
+  .form-section .lede {
+    text-align: center; color: var(--muted); font-size: .92rem;
+    margin-bottom: 20px;
+  }
+
+  /* Progress indicator */
+  .progress { margin-bottom: 22px; }
+  .progress-track {
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative;
+  }
+  .progress-track::before {
+    content: ""; position: absolute; top: 17px; left: 8%; right: 8%;
+    height: 3px; background: var(--line); z-index: 0;
+  }
+  .pstep {
+    position: relative; z-index: 1; text-align: center; flex: 1;
+  }
+  .pstep .dot {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--line);
+    color: var(--muted); font-weight: 700; font-size: .9rem;
+    display: grid; place-items: center; margin: 0 auto;
+    transition: all .25s ease;
+  }
+  .pstep .lbl {
+    font-size: .64rem; font-weight: 600; color: var(--muted);
+    margin-top: 6px; display: block; letter-spacing: .2px;
+  }
+  .pstep.active .dot {
+    background: var(--green); border-color: var(--green); color: #fff;
+    box-shadow: 0 0 0 4px var(--green-light);
+  }
+  .pstep.done .dot {
+    background: var(--blue); border-color: var(--blue); color: #fff;
+  }
+  .pstep.active .lbl { color: var(--green); }
+
+  /* Cards / steps */
+  .card {
+    background: #fff; border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 22px 18px;
+  }
+  .step { display: none; }
+  .step.active { display: block; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .step-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+  }
+  .step-head .num {
+    flex: 0 0 40px; width: 40px; height: 40px; border-radius: 12px;
+    background: var(--blue-light); color: var(--blue-dark);
+    display: grid; place-items: center; font-weight: 800; font-size: 1.05rem;
+  }
+  .step-head h3 { font-size: 1.08rem; font-weight: 700; }
+  .step-head p { font-size: .78rem; color: var(--muted); }
+
+  .grid { display: grid; gap: 14px; }
+  @media (min-width: 560px) {
+    .grid.two { grid-template-columns: 1fr 1fr; }
+  }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .field label {
+    font-size: .84rem; font-weight: 600; color: var(--ink);
+  }
+  .field label .req { color: var(--danger); }
+  .field input,
+  .field select,
+  .field textarea {
+    font-family: inherit; font-size: .95rem; color: var(--ink);
+    padding: 12px 14px; border: 1.5px solid var(--line);
+    border-radius: 11px; background: #fbfdfe;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    width: 100%;
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none; border-color: var(--green);
+    box-shadow: 0 0 0 3px var(--green-light); background: #fff;
+  }
+  .field input.invalid,
+  .field select.invalid,
+  .field textarea.invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(211,47,47,.1);
+  }
+  .field .err {
+    font-size: .74rem; color: var(--danger); font-weight: 500;
+    display: none;
+  }
+  .field .err.show { display: block; }
+
+  /* File upload */
+  .upload {
+    border: 2px dashed var(--line); border-radius: 12px;
+    padding: 16px; text-align: center; cursor: pointer;
+    background: #fbfdfe; transition: border-color .15s ease, background .15s ease;
+    position: relative;
+  }
+  .upload:hover { border-color: var(--green); background: var(--green-light); }
+  .upload input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer;
+  }
+  .upload .u-ico { font-size: 1.6rem; }
+  .upload .u-title { font-weight: 600; font-size: .88rem; margin-top: 4px; }
+  .upload .u-title .req { color: var(--danger); }
+  .upload .u-hint { font-size: .72rem; color: var(--muted); }
+  .upload.filled { border-color: var(--green); border-style: solid; background: var(--green-light); }
+  .upload .u-file { font-size: .78rem; color: var(--green-dark); font-weight: 600; margin-top: 6px; word-break: break-all; }
+
+  .note {
+    background: var(--blue-light); border-left: 4px solid var(--blue);
+    border-radius: 10px; padding: 12px 14px; font-size: .8rem;
+    color: var(--blue-dark); margin-bottom: 16px; font-weight: 500;
+  }
+  .note strong { font-weight: 700; }
+
+  /* Consent */
+  .consent {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--green-light); border-radius: 12px;
+    padding: 14px; margin-top: 4px;
+  }
+  .consent input { margin-top: 3px; width: 20px; height: 20px; flex: 0 0 20px; accent-color: var(--green); }
+  .consent label { font-size: .84rem; color: var(--ink); line-height: 1.5; }
+  .consent.invalid { box-shadow: 0 0 0 2px var(--danger); }
+
+  /* Nav buttons */
+  .nav-btns {
+    display: flex; gap: 12px; margin-top: 22px;
+  }
+  .btn {
+    font-family: inherit; font-weight: 700; font-size: .98rem;
+    padding: 14px 20px; border-radius: 40px; border: none;
+    cursor: pointer; transition: transform .12s ease, box-shadow .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-prev {
+    background: #fff; color: var(--ink); border: 1.5px solid var(--line);
+    flex: 0 0 auto;
+  }
+  .btn-next {
+    background: var(--green); color: #fff; flex: 1;
+    box-shadow: 0 6px 18px rgba(10,125,79,.32);
+  }
+  .btn-submit {
+    background: linear-gradient(120deg, var(--green), var(--blue));
+    color: #fff; flex: 1; font-size: 1.05rem;
+    box-shadow: 0 8px 22px rgba(13,71,161,.3);
+  }
+
+  /* ===== SUCCESS ===== */
+  .success {
+    display: none; text-align: center; padding: 40px 22px;
+  }
+  .success.show { display: block; animation: fade .4s ease; }
+  .success .check {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: var(--green-light); color: var(--green);
+    display: grid; place-items: center; margin: 0 auto 18px;
+    font-size: 2.6rem; animation: pop .5s ease;
+  }
+  @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+  .success h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+  .success p { color: var(--muted); font-size: .95rem; max-width: 420px; margin: 0 auto 8px; }
+  .success .ref {
+    display: inline-block; margin-top: 14px;
+    background: var(--blue-light); color: var(--blue-dark);
+    font-weight: 700; padding: 8px 18px; border-radius: 30px;
+    font-size: .9rem; letter-spacing: .5px;
+  }
+  .success .wa-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 22px; background: #25d366; color: #fff;
+    font-weight: 700; padding: 13px 26px; border-radius: 40px;
+    text-decoration: none; box-shadow: 0 8px 20px rgba(37,211,102,.35);
+  }
+
+  /* ===== WHATSAPP FLOAT ===== */
+  .wa-float {
+    position: fixed; right: 18px; bottom: 18px; z-index: 50;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25d366; color: #fff;
+    display: grid; place-items: center;
+    box-shadow: 0 8px 24px rgba(37,211,102,.45);
+    text-decoration: none; animation: bob 2.6s ease-in-out infinite;
+  }
+  .wa-float svg { width: 32px; height: 32px; fill: #fff; }
+  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .wa-float::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%;
+    border: 2px solid #25d366; opacity: .5; animation: ring 2.2s ease-out infinite;
+  }
+  @keyframes ring { 0% { transform: scale(1); opacity: .5; } 100% { transform: scale(1.5); opacity: 0; } }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0f2027; color: #aab8bf; text-align: center;
+    padding: 28px 18px 90px; font-size: .8rem;
+  }
+  footer .fbrand { color: #fff; font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+  footer a { color: #7fd3aa; text-decoration: none; }
+  footer .disclaimer { font-size: .72rem; margin-top: 12px; opacity: .8; line-height: 1.5; }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 1.6rem; }
+    .pstep .lbl { font-size: .56rem; }
+    .trust { gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo">🏦</span>
+      <span>Pinjaman Penjawat Awam</span>
+    </div>
+    <h1>Pinjaman Khas Penjawat Awam Malaysia</h1>
+    <p class="subtitle">Permohonan Mudah, Kelulusan Pantas, Semakan Percuma</p>
+    <div class="hero-badges">
+      <span>⚡ Kelulusan Pantas</span>
+      <span>🔒 Selamat &amp; Sulit</span>
+      <span>💻 100% Online</span>
+    </div>
+    <a href="#mohon" class="cta-hero">Semak Kelayakan Percuma →</a>
+  </div>
+</header>
+
+<!-- ===== BENEFITS ===== -->
+<section class="benefits">
+  <div class="wrap">
+    <div class="benefits-card">
+      <h2>Kenapa Pilih Kami?</h2>
+      <ul class="benefit-list">
+        <li><span class="tick">✓</span> Kelulusan Pantas</li>
+        <li><span class="tick">✓</span> Kadar Faedah Kompetitif</li>
+        <li><span class="tick">✓</span> Tanpa Penjamin (Jika Layak)</li>
+        <li><span class="tick">✓</span> Semakan Kelayakan Percuma</li>
+        <li><span class="tick">✓</span> Proses 100% Online</li>
+      </ul>
+    </div>
+
+    <!-- TRUST BADGES -->
+    <div class="trust">
+      <div class="trust-badge">
+        <div class="ico">🔐</div>
+        <div class="t">Data Disulitkan</div>
+        <div class="s">SSL Selamat</div>
+      </div>
+      <div class="trust-badge">
+        <div class="ico">⚡</div>
+        <div class="t">Respon Pantas</div>
+        <div class="s">Dalam 24 Jam</div>
+      </div>
+      <div class="trust-badge">
+        <div class="ico">🤝</div>
+        <div class="t">Dipercayai</div>
+        <div class="s">Ribuan Pemohon</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== APPLICATION FORM ===== -->
+<section class="form-section" id="mohon">
+  <div class="wrap">
+    <h2 class="section-title">Borang Permohonan Pinjaman</h2>
+    <p class="lede">Lengkapkan 5 langkah mudah di bawah</p>
+
+    <!-- Progress indicator -->
+    <div class="progress">
+      <div class="progress-track">
+        <div class="pstep active" data-pstep="1"><div class="dot">1</div><span class="lbl">Pemohon</span></div>
+        <div class="pstep" data-pstep="2"><div class="dot">2</div><span class="lbl">Pasangan</span></div>
+        <div class="pstep" data-pstep="3"><div class="dot">3</div><span class="lbl">Pekerjaan</span></div>
+        <div class="pstep" data-pstep="4"><div class="dot">4</div><span class="lbl">Rujukan</span></div>
+        <div class="pstep" data-pstep="5"><div class="dot">5</div><span class="lbl">Dokumen</span></div>
+      </div>
+    </div>
+
+    <form id="loanForm" novalidate>
+      <div class="card">
+
+        <!-- SECTION 1 -->
+        <div class="step active" data-step="1">
+          <div class="step-head">
+            <div class="num">1</div>
+            <div>
+              <h3>Maklumat Pemohon</h3>
+              <p>Butiran peribadi anda</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="field full">
+              <label>Nama Penuh <span class="req">*</span></label>
+              <input type="text" name="nama_penuh" data-required placeholder="Cth: Ahmad bin Abdullah" />
+              <span class="err">Sila isi nama penuh.</span>
+            </div>
+            <div class="field">
+              <label>No Kad Pengenalan <span class="req">*</span></label>
+              <input type="text" name="no_ic" data-required data-ic inputmode="numeric" placeholder="900101-01-1234" />
+              <span class="err">Sila masukkan No IC yang sah.</span>
+            </div>
+            <div class="field">
+              <label>No Telefon <span class="req">*</span></label>
+              <input type="tel" name="no_telefon" data-required data-phone inputmode="tel" placeholder="012-3456789" />
+              <span class="err">Sila masukkan no telefon yang sah.</span>
+            </div>
+            <div class="field">
+              <label>Email <span class="req">*</span></label>
+              <input type="email" name="email" data-required data-email placeholder="nama@email.com" />
+              <span class="err">Sila masukkan email yang sah.</span>
+            </div>
+            <div class="field">
+              <label>Bilangan Tanggungan <span class="req">*</span></label>
+              <input type="number" name="tanggungan" data-required min="0" placeholder="Cth: 3" />
+              <span class="err">Sila isi bilangan tanggungan.</span>
+            </div>
+            <div class="field full">
+              <label>Alamat Terkini <span class="req">*</span></label>
+              <textarea name="alamat" data-required placeholder="Alamat tempat tinggal sekarang"></textarea>
+              <span class="err">Sila isi alamat terkini.</span>
+            </div>
+            <div class="field">
+              <label>Taraf Pendidikan <span class="req">*</span></label>
+              <select name="pendidikan" data-required>
+                <option value="">Pilih...</option>
+                <option>SPM</option>
+                <option>STPM / Diploma</option>
+                <option>Ijazah Sarjana Muda</option>
+                <option>Ijazah Sarjana / PhD</option>
+                <option>Lain-lain</option>
+              </select>
+              <span class="err">Sila pilih taraf pendidikan.</span>
+            </div>
+            <div class="field">
+              <label>Jenis Kediaman <span class="req">*</span></label>
+              <select name="kediaman" data-required>
+                <option value="">Pilih...</option>
+                <option>Rumah Sendiri</option>
+                <option>Rumah Sewa</option>
+                <option>Rumah Keluarga</option>
+                <option>Kuarters Kerajaan</option>
+              </select>
+              <span class="err">Sila pilih jenis kediaman.</span>
+            </div>
+            <div class="field">
+              <label>Tempoh Menetap <span class="req">*</span></label>
+              <input type="text" name="tempoh_menetap" data-required placeholder="Cth: 5 tahun" />
+              <span class="err">Sila isi tempoh menetap.</span>
+            </div>
+            <div class="field">
+              <label>Nama Ibu <span class="req">*</span></label>
+              <input type="text" name="nama_ibu" data-required placeholder="Nama penuh ibu" />
+              <span class="err">Sila isi nama ibu.</span>
+            </div>
+            <div class="field">
+              <label>No IC Ibu <span class="req">*</span></label>
+              <input type="text" name="ic_ibu" data-required data-ic inputmode="numeric" placeholder="500101-01-1234" />
+              <span class="err">Sila masukkan No IC yang sah.</span>
+            </div>
+            <div class="field">
+              <label>No Telefon Ibu <span class="req">*</span></label>
+              <input type="tel" name="tel_ibu" data-required data-phone inputmode="tel" placeholder="013-4567890" />
+              <span class="err">Sila masukkan no telefon yang sah.</span>
+            </div>
+            <div class="field full">
+              <label>Alamat Ibu <span class="req">*</span></label>
+              <textarea name="alamat_ibu" data-required placeholder="Alamat tempat tinggal ibu"></textarea>
+              <span class="err">Sila isi alamat ibu.</span>
+            </div>
+          </div>
+          <div class="nav-btns">
+            <button type="button" class="btn btn-next" data-next>Seterusnya →</button>
+          </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="step" data-step="2">
+          <div class="step-head">
+            <div class="num">2</div>
+            <div>
+              <h3>Maklumat Pasangan</h3>
+              <p>Isi jika berkenaan (boleh dikosongkan jika bujang)</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="field full">
+              <label>Nama Pasangan</label>
+              <input type="text" name="nama_pasangan" placeholder="Nama penuh pasangan" />
+              <span class="err"></span>
+            </div>
+            <div class="field">
+              <label>No IC Pasangan</label>
+              <input type="text" name="ic_pasangan" data-ic-soft inputmode="numeric" placeholder="900101-01-5678" />
+              <span class="err">Format No IC tidak sah.</span>
+            </div>
+            <div class="field">
+              <label>Jawatan</label>
+              <input type="text" name="jawatan_pasangan" placeholder="Jawatan pasangan" />
+              <span class="err"></span>
+            </div>
+            <div class="field full">
+              <label>Alamat Majikan</label>
+              <textarea name="alamat_majikan_pasangan" placeholder="Alamat majikan pasangan"></textarea>
+              <span class="err"></span>
+            </div>
+            <div class="field">
+              <label>No Telefon Pejabat</label>
+              <input type="tel" name="tel_pejabat_pasangan" inputmode="tel" placeholder="03-12345678" />
+              <span class="err"></span>
+            </div>
+            <div class="field">
+              <label>No Telefon Bimbit</label>
+              <input type="tel" name="tel_bimbit_pasangan" data-phone-soft inputmode="tel" placeholder="012-3456789" />
+              <span class="err">Format no telefon tidak sah.</span>
+            </div>
+            <div class="field">
+              <label>Gaji Pasangan (RM)</label>
+              <input type="number" name="gaji_pasangan" min="0" placeholder="Cth: 3500" />
+              <span class="err"></span>
+            </div>
+          </div>
+          <div class="nav-btns">
+            <button type="button" class="btn btn-prev" data-prev>← Kembali</button>
+            <button type="button" class="btn btn-next" data-next>Seterusnya →</button>
+          </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="step" data-step="3">
+          <div class="step-head">
+            <div class="num">3</div>
+            <div>
+              <h3>Maklumat Pekerjaan Pemohon</h3>
+              <p>Butiran majikan &amp; perkhidmatan anda</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="field full">
+              <label>Nama Majikan <span class="req">*</span></label>
+              <input type="text" name="nama_majikan" data-required placeholder="Cth: Jabatan / Kementerian" />
+              <span class="err">Sila isi nama majikan.</span>
+            </div>
+            <div class="field full">
+              <label>Alamat Majikan <span class="req">*</span></label>
+              <textarea name="alamat_majikan" data-required placeholder="Alamat penuh majikan"></textarea>
+              <span class="err">Sila isi alamat majikan.</span>
+            </div>
+            <div class="field">
+              <label>Jawatan <span class="req">*</span></label>
+              <input type="text" name="jawatan" data-required placeholder="Jawatan semasa" />
+              <span class="err">Sila isi jawatan.</span>
+            </div>
+            <div class="field">
+              <label>Tarikh Mula Berkhidmat <span class="req">*</span></label>
+              <input type="date" name="tarikh_mula" data-required />
+              <span class="err">Sila pilih tarikh.</span>
+            </div>
+            <div class="field">
+              <label>No Telefon Pejabat <span class="req">*</span></label>
+              <input type="tel" name="tel_pejabat" data-required data-phone inputmode="tel" placeholder="03-12345678" />
+              <span class="err">Sila masukkan no telefon yang sah.</span>
+            </div>
+          </div>
+          <div class="nav-btns">
+            <button type="button" class="btn btn-prev" data-prev>← Kembali</button>
+            <button type="button" class="btn btn-next" data-next>Seterusnya →</button>
+          </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="step" data-step="4">
+          <div class="step-head">
+            <div class="num">4</div>
+            <div>
+              <h3>Rujukan / Waris</h3>
+              <p>Seorang yang boleh dihubungi</p>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="field full">
+              <label>Nama <span class="req">*</span></label>
+              <input type="text" name="rujukan_nama" data-required placeholder="Nama penuh rujukan/waris" />
+              <span class="err">Sila isi nama rujukan.</span>
+            </div>
+            <div class="field full">
+              <label>Alamat Tetap <span class="req">*</span></label>
+              <textarea name="rujukan_alamat" data-required placeholder="Alamat tetap rujukan"></textarea>
+              <span class="err">Sila isi alamat rujukan.</span>
+            </div>
+            <div class="field">
+              <label>No IC <span class="req">*</span></label>
+              <input type="text" name="rujukan_ic" data-required data-ic inputmode="numeric" placeholder="800101-01-1234" />
+              <span class="err">Sila masukkan No IC yang sah.</span>
+            </div>
+            <div class="field">
+              <label>No Telefon Bimbit <span class="req">*</span></label>
+              <input type="tel" name="rujukan_tel" data-required data-phone inputmode="tel" placeholder="012-3456789" />
+              <span class="err">Sila masukkan no telefon yang sah.</span>
+            </div>
+            <div class="field">
+              <label>Pertalian <span class="req">*</span></label>
+              <select name="rujukan_pertalian" data-required>
+                <option value="">Pilih...</option>
+                <option>Ibu / Bapa</option>
+                <option>Adik-beradik</option>
+                <option>Pasangan</option>
+                <option>Saudara-mara</option>
+                <option>Rakan</option>
+              </select>
+              <span class="err">Sila pilih pertalian.</span>
+            </div>
+          </div>
+          <div class="nav-btns">
+            <button type="button" class="btn btn-prev" data-prev>← Kembali</button>
+            <button type="button" class="btn btn-next" data-next>Seterusnya →</button>
+          </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="step" data-step="5">
+          <div class="step-head">
+            <div class="num">5</div>
+            <div>
+              <h3>Dokumen Sokongan</h3>
+              <p>Muat naik dokumen yang diperlukan</p>
+            </div>
+          </div>
+
+          <div class="note">
+            <strong>⚠️ Penting:</strong> Kami <strong>TIDAK</strong> meminta kata laluan HRMIS, ANM atau mana-mana sistem kerajaan. Sila muat naik dokumen sahaja.
+          </div>
+
+          <div class="grid two">
+            <div class="field">
+              <label>IC Depan <span class="req">*</span></label>
+              <div class="upload">
+                <input type="file" name="ic_depan" data-required-file accept="image/*,.pdf" />
+                <div class="u-ico">🪪</div>
+                <div class="u-title">IC Depan <span class="req">*</span></div>
+                <div class="u-hint">Klik untuk muat naik</div>
+                <div class="u-file"></div>
+              </div>
+              <span class="err">Sila muat naik IC depan.</span>
+            </div>
+            <div class="field">
+              <label>IC Belakang <span class="req">*</span></label>
+              <div class="upload">
+                <input type="file" name="ic_belakang" data-required-file accept="image/*,.pdf" />
+                <div class="u-ico">🪪</div>
+                <div class="u-title">IC Belakang <span class="req">*</span></div>
+                <div class="u-hint">Klik untuk muat naik</div>
+                <div class="u-file"></div>
+              </div>
+              <span class="err">Sila muat naik IC belakang.</span>
+            </div>
+            <div class="field">
+              <label>Payslip Terkini <span class="req">*</span></label>
+              <div class="upload">
+                <input type="file" name="payslip" data-required-file accept="image/*,.pdf" />
+                <div class="u-ico">📄</div>
+                <div class="u-title">Payslip Terkini <span class="req">*</span></div>
+                <div class="u-hint">Klik untuk muat naik</div>
+                <div class="u-file"></div>
+              </div>
+              <span class="err">Sila muat naik payslip.</span>
+            </div>
+            <div class="field">
+              <label>Penyata Bank <span class="req">*</span></label>
+              <div class="upload">
+                <input type="file" name="penyata_bank" data-required-file accept="image/*,.pdf" />
+                <div class="u-ico">🏦</div>
+                <div class="u-title">Penyata Bank <span class="req">*</span></div>
+                <div class="u-hint">Klik untuk muat naik</div>
+                <div class="u-file"></div>
+              </div>
+              <span class="err">Sila muat naik penyata bank.</span>
+            </div>
+            <div class="field full">
+              <label>Surat Pengesahan Majikan (Pilihan)</label>
+              <div class="upload">
+                <input type="file" name="surat_majikan" accept="image/*,.pdf" />
+                <div class="u-ico">✉️</div>
+                <div class="u-title">Surat Pengesahan Majikan</div>
+                <div class="u-hint">Pilihan — klik untuk muat naik</div>
+                <div class="u-file"></div>
+              </div>
+              <span class="err"></span>
+            </div>
+          </div>
+
+          <!-- CONSENT -->
+          <div class="consent" id="consentBox" style="margin-top:18px;">
+            <input type="checkbox" id="consent" name="consent" data-required-check />
+            <label for="consent">Saya mengesahkan bahawa semua maklumat yang diberikan adalah benar dan saya bersetuju pihak syarikat memproses maklumat ini untuk tujuan permohonan pinjaman.</label>
+          </div>
+          <span class="err" id="consentErr" style="display:none;color:var(--danger);font-size:.74rem;font-weight:500;margin-top:6px;">Sila tandakan persetujuan untuk meneruskan.</span>
+
+          <div class="nav-btns">
+            <button type="button" class="btn btn-prev" data-prev>← Kembali</button>
+            <button type="submit" class="btn btn-submit">MOHON SEKARANG ✓</button>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+    <!-- SUCCESS -->
+    <div class="card success" id="successCard">
+      <div class="check">✓</div>
+      <h2>Permohonan Berjaya Dihantar!</h2>
+      <p>Terima kasih. Permohonan pinjaman anda telah kami terima dan sedang diproses.</p>
+      <p>Pegawai kami akan menghubungi anda dalam <strong>24 jam</strong> untuk langkah seterusnya.</p>
+      <div class="ref" id="refNo">RUJUKAN: —</div>
+      <br />
+      <a class="wa-cta" id="successWa" href="https://wa.me/60123456789" target="_blank" rel="noopener">
+        💬 Hubungi Kami di WhatsApp
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/60123456789?text=Saya%20berminat%20dengan%20Pinjaman%20Penjawat%20Awam" target="_blank" rel="noopener" aria-label="Hubungi WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.7l8-2.1c2.3 1.3 4.9 1.9 7.6 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.5c-2.4 0-4.7-.6-6.7-1.8l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a12.9 12.9 0 01-2-6.9C3.1 8.9 8.9 3.1 16 3.1S28.9 8.9 28.9 16 23.1 28.9 16 28.9zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.7.2-.2.2-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.7.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.3 3.6 1.5 3.8c.2.2 2.6 4 6.3 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fbrand">🏦 Pinjaman Penjawat Awam Malaysia</div>
+  <div>Permohonan Mudah · Kelulusan Pantas · Semakan Percuma</div>
+  <div style="margin-top:8px;">📞 <a href="tel:+60123456789">+60 12-345 6789</a> · ✉️ <a href="mailto:info@pinjamanpa.my">info@pinjamanpa.my</a></div>
+  <div class="disclaimer">
+    Maklumat anda dilindungi dan disulitkan. Kami tidak akan meminta kata laluan HRMIS, ANM atau mana-mana sistem kerajaan.
+    Tertakluk kepada kelulusan dan syarat yang ditetapkan.
+  </div>
+  <div style="margin-top:10px;opacity:.6;">© 2026 Pinjaman Penjawat Awam. Hak Cipta Terpelihara.</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("loanForm");
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var psteps = Array.prototype.slice.call(document.querySelectorAll(".pstep"));
+  var current = 0;
+  var totalSteps = steps.length;
+
+  /* ---- Validators ---- */
+  function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+  function isPhone(v) { return /^[0-9+\-\s]{8,15}$/.test(v.replace(/\s/g, "")) && v.replace(/\D/g, "").length >= 9; }
+  function isIC(v) {
+    var d = v.replace(/\D/g, "");
+    return d.length === 12; // Malaysian IC = 12 digits
+  }
+
+  function showError(field, show) {
+    var input = field.querySelector("input, select, textarea");
+    var err = field.querySelector(".err");
+    if (!input) return;
+    if (show) {
+      input.classList.add("invalid");
+      if (err) err.classList.add("show");
+    } else {
+      input.classList.remove("invalid");
+      if (err) err.classList.remove("show");
+    }
+  }
+
+  function validateInput(input) {
+    var val = (input.value || "").trim();
+    var required = input.hasAttribute("data-required");
+
+    // empty + required
+    if (required && !val) return false;
+
+    // soft validations only run when there's a value
+    if (val) {
+      if (input.hasAttribute("data-email") && !isEmail(val)) return false;
+      if (input.hasAttribute("data-phone") && !isPhone(val)) return false;
+      if (input.hasAttribute("data-phone-soft") && !isPhone(val)) return false;
+      if (input.hasAttribute("data-ic") && !isIC(val)) return false;
+      if (input.hasAttribute("data-ic-soft") && !isIC(val)) return false;
+    }
+    return true;
+  }
+
+  function validateStep(stepEl) {
+    var ok = true;
+    var fields = stepEl.querySelectorAll(".field");
+    fields.forEach(function (field) {
+      var input = field.querySelector("input, select, textarea");
+      if (!input) return;
+      if (input.type === "file") {
+        if (input.hasAttribute("data-required-file") && (!input.files || input.files.length === 0)) {
+          showError(field, true); ok = false;
+        } else { showError(field, false); }
+        return;
+      }
+      if (!validateInput(input)) { showError(field, true); ok = false; }
+      else { showError(field, false); }
+    });
+
+    // consent (last step)
+    var consent = stepEl.querySelector("[data-required-check]");
+    if (consent) {
+      var box = document.getElementById("consentBox");
+      var cErr = document.getElementById("consentErr");
+      if (!consent.checked) {
+        box.classList.add("invalid"); cErr.style.display = "block"; ok = false;
+      } else {
+        box.classList.remove("invalid"); cErr.style.display = "none";
+      }
+    }
+    return ok;
+  }
+
+  function goTo(index) {
+    if (index < 0 || index >= totalSteps) return;
+    steps[current].classList.remove("active");
+    psteps[current].classList.remove("active");
+
+    current = index;
+    steps[current].classList.add("active");
+
+    psteps.forEach(function (p, i) {
+      p.classList.remove("active", "done");
+      if (i < current) p.classList.add("done");
+      else if (i === current) p.classList.add("active");
+    });
+
+    // scroll to form top
+    document.getElementById("mohon").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ---- Navigation ---- */
+  form.addEventListener("click", function (e) {
+    var nextBtn = e.target.closest("[data-next]");
+    var prevBtn = e.target.closest("[data-prev]");
+    if (nextBtn) {
+      if (validateStep(steps[current])) goTo(current + 1);
+    } else if (prevBtn) {
+      goTo(current - 1);
+    }
+  });
+
+  /* ---- File upload UI ---- */
+  document.querySelectorAll(".upload input[type=file]").forEach(function (input) {
+    input.addEventListener("change", function () {
+      var box = input.closest(".upload");
+      var label = box.querySelector(".u-file");
+      var field = input.closest(".field");
+      if (input.files && input.files.length) {
+        box.classList.add("filled");
+        label.textContent = "✓ " + input.files[0].name;
+        if (field) showError(field, false);
+      } else {
+        box.classList.remove("filled");
+        label.textContent = "";
+      }
+    });
+  });
+
+  /* ---- Live clear errors on input ---- */
+  form.addEventListener("input", function (e) {
+    var field = e.target.closest(".field");
+    if (field && e.target.classList.contains("invalid")) {
+      if (validateInput(e.target)) showError(field, false);
+    }
+    if (e.target.id === "consent" && e.target.checked) {
+      document.getElementById("consentBox").classList.remove("invalid");
+      document.getElementById("consentErr").style.display = "none";
+    }
+  });
+
+  /* ---- IC auto-format (xxxxxx-xx-xxxx) ---- */
+  document.querySelectorAll("[data-ic], [data-ic-soft]").forEach(function (input) {
+    input.addEventListener("input", function () {
+      var d = input.value.replace(/\D/g, "").slice(0, 12);
+      var out = d;
+      if (d.length > 6) out = d.slice(0, 6) + "-" + d.slice(6);
+      if (d.length > 8) out = d.slice(0, 6) + "-" + d.slice(6, 8) + "-" + d.slice(8);
+      input.value = out;
+    });
+  });
+
+  /* ---- Submit ---- */
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validateStep(steps[current])) return;
+
+    // Generate reference number
+    var ref = "PA" + Date.now().toString().slice(-8);
+
+    // Hide form, show success
+    form.style.display = "none";
+    document.querySelector(".progress").style.display = "none";
+    document.querySelector(".section-title").style.display = "none";
+    document.querySelector(".lede").style.display = "none";
+
+    var success = document.getElementById("successCard");
+    document.getElementById("refNo").textContent = "RUJUKAN: " + ref;
+    success.classList.add("show");
+    document.getElementById("mohon").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    // NOTE: In production, send FormData to your secure backend endpoint here.
+    // var data = new FormData(form); fetch('/api/loan', { method:'POST', body:data });
+  });
+})();
+</script>
+
+</body>
+</html>
